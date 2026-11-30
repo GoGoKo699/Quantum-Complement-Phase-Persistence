@@ -10,11 +10,13 @@ Theorem, regimes, source-clock quantifiers: science/persistence-frontier.md
 Unrestricted collective classical-output lower bound: science/phase-twirl-converse.md
 Inherited exact power instrument and attaining schedule: science/coherent-recovery.md
 Gates, storage, synthesis and source preparation: science/implementation.md
+Fixed-prefix extension, average and worst-case copy orders, and single-suffix measurement endpoint: science/prefix-measurement.md
+Sister project and positive-input suffix decoder: https://github.com/GoGoKo699/Local-Quantum-Complement-Sampling
 Physical and algorithmic meaning: science/interpretation.md
 Attribution and closest-work differences: references/related-work.md
 Structured bibliography: references/references.bib
 Finite checks and their limits: verification/README.md
-Reproduction command: python3 verification/check_science.py
+Reproduction commands: python3 verification/check_science.py and python3 verification/check_prefix_complement.py
 
 Educational route: learning/README.md
 Single educational anchor: John Watrous, The Theory of Quantum Information (2018), official author page https://cs.uwaterloo.ca/~watrous/TQI/
@@ -24,5 +26,7 @@ Exactly 30 intrinsic milestones: learning/MILESTONES.md (M01-M12 background and 
 Learning structure and navigation command: python3 verification/check_learning.py
 
 Keep these distinctions: fixed q, balanced support, known exact B-call blocks, supplied specimens only, every failed/discarded acquisition charged, unconditional classical output. No source inverse/reflection, membership oracle, hidden phase program or QRAM is supplied. B is not a receiver-memory cap. Refreshed dephasing requires vanishing pairwise phase correlations across different addresses, satisfied by independent uniform root phases. Persistent and refreshed sources share one-copy averages but different many-copy states.
+
+For the forced-prefix interface with m retained suffix qubits, collective copy order at threshold 2/3 remains the unrestricted order on uniform balanced supports for m >= 2. The worst-case order also includes the N/2^m term. With m = 2 and one sufficiently long frozen sign block, per-arrival measurement needs order sqrt(N log N) versus collective order sqrt(N). This last comparison permits arbitrary classical records and leaves general intermediate quantum memory open.
 
 The power extractor, coupon simulator, phase averaging, birthday method and positive complement swapper are inherited and attributed. The new account concerns their matching classical-output persistence consequence. Do not infer a coherent state-transformation lower bound from the sampling theorem or the reverse. Do not infer end-to-end classical-data speedup, generic noise robustness, a hardware crossover, growing-q uniformity or exhaustive priority.

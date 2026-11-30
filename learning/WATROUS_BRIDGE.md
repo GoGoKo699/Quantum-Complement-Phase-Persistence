@@ -139,4 +139,12 @@ The [frontier](../science/persistence-frontier.md) supplies the complete theorem
 
 This is a supplied-copy result. No membership oracle, source preparation program, inverse, reflection or QRAM is supplied. Source construction and receiver gates, storage and synthesis are accounted for separately in [implementation](../science/implementation.md). The bridge and finite example do not establish an end-to-end classical-data runtime advantage, unknown-boundary robustness or the asymptotic proof by numerical inspection.
 
+## When the prefix is measured first
+
+Use §2.3.2 for product measurements and instruments, and §7.1.1 for normalized symmetric occupations. M20–M22 describe the unrestricted extractor. To adapt it, group the suffix registers by their classical prefix transcript and count the compatible label words in each occupation. The same factor rescales every compatible coefficient for a fixed transcript. Summing over all transcripts with those prefix counts cancels the squared factor.
+
+For a small example, take $`N=8`$, $`q=2`$, two retained suffix qubits, and two occupied suffixes in each of the two prefixes. Two calls have the same prefix with probability $`1/2`$. Within that prefix the equality sector has probability $`1/2`$, and the inherited success effect has weight $`1/3`$ there. The net repair probability is $`1/12`$. The successful suffix is the positive state of the two occupied suffix labels, regardless of their signs. The known suffix reflection in [Local-Quantum-Complement-Sampling](https://github.com/GoGoKo699/Local-Quantum-Complement-Sampling) then returns a missing suffix in that fiber.
+
+Continue from M26 to compare the ordinary-prefix lower bound for unions of full fibers with the collective extraction upper bound. For the measurement-on-arrival comparison, use §2.3.2 to write the likelihood of a fixed adaptive path as a product of effects. Follow the [joint proof](../science/prefix-measurement.md) for the two-visit posterior bound and the opposite-basis sampling procedure that reaches the exact threshold. The posterior calculations and copy orders are established by the research argument.
+
 [Worked example](WORKED_EXAMPLE.md) · [Source model](../science/model.md) · [Scientific reading route](../science/README.md)

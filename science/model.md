@@ -94,6 +94,8 @@ The receiver may use:
 
 The lower bound imposes no measurement-batch cap and no coherent-memory cap. In particular, the parameter $`B`$ restricts the persistence of the source phase table, not the receiver's storage or the number of specimens it may jointly measure.
 
+The [fixed-prefix extension](prefix-measurement.md) replaces this receiver input with a computational prefix record and retained suffix qubits. It also studies the stricter receiver that measures every two-qubit suffix upon arrival. Those results specify their own support guarantee and use the exact $`2/3`$ target.
+
 The receiver does not receive any of the following resources:
 
 - a membership or value oracle for $`S`$;

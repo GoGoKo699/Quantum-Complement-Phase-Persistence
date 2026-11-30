@@ -23,6 +23,14 @@ The source clock tested here keeps each phase pattern for exactly the specified 
 
 These checks support the calculations at the tested sizes. The scientific proofs establish the general resource laws; the program does not prove asymptotic optimality, independently establish novelty, test every joint quantum protocol, or implement the complete symmetrization circuit on hardware.
 
+## Fixed-prefix extension
+
+```bash
+python3 verification/check_prefix_complement.py
+```
+
+The companion program checks finite cases of the [fixed-prefix proof](../science/prefix-measurement.md), including the conditioned occupation coefficients and successful output after summing over prefix transcripts. The analytic proof gives the asymptotic copy and memory conclusions.
+
 ## Learning-route structure
 
 ```bash
