@@ -53,62 +53,7 @@ To implement the measured-prefix instrument, group the stored suffix slots by th
 
 Use the [same hard schedule](coherent-recovery.md#a-hard-schedule-with-exact-refresh-boundaries) and count each attempt and discarded tail. To acquire a fixed number of repaired specimens, divide one scheduled list of attempts into that many predetermined groups. Keep the first success within each group. The probability of a group failure can be made any fixed small constant by increasing its deterministic attempt count. Conditional on $`S`$ and any phase tables, the repaired candidates have independent prefix laws in the successful groups. All attempts use fresh calls and every group has a support-independent success probability. The cap uses $`O_q(F_q(N,B))`$ calls when the coherent schedule is selected. If the coherent route costs at least order $`N`$, use the ordinary-label fallback instead.
 
-For a schedule that holds at most $`K`$ input suffix registers in each recovery batch, one may substitute $`\min\{B,K\}`$ for $`B`$ in the batch-size choice while still observing the actual source boundaries. If $`\min\{B,K\}\lt q`$, ordinary sampling gives the order-$`N`$ upper bound. Guards, occupation workspace and any retained repaired outputs are additional resources. In the collective upper bounds, this gives the copy order with the same substitution in # Complement sampling after a fixed prefix measurement
-
-[Source model](model.md) · [Unrestricted frontier](persistence-frontier.md) · [Local-Quantum-Complement-Sampling](https://github.com/GoGoKo699/Local-Quantum-Complement-Sampling)
-
-What survives when every specimen loses its prefix coherence before the receiver can act? Collective suffix processing preserves the average-case copy frontier. The worst-case frontier also charges for finding a suitable prefix. Measuring every suffix on arrival can cost more than storing batches of suffixes, even with unlimited classical memory.
-
-## The model and copy frontiers
-
-Use the exact-root [source model](model.md) with $`N=2^n`$ labels, a support $`S`$ of size $`M=N/2`$, and a fixed root order $`q\ge2`$. The phase table is constant for known blocks of $`B`$ calls. Before entering the receiver, each specimen undergoes a fixed computational-basis measurement of its first $`n-m`$ qubits. The receiver obtains the outcome $`z`$ and the remaining $`m`$ suffix qubits. Write $`D=2^m`$, $`L=N/D`$ and $`S_z=\{a:(z,a)\in S\}`$. The prefix $`z`$ has probability $`|S_z|/M`$. The task is to produce a classical label outside $`S`$ with unconditional success at least $`2/3`$ under a deterministic acquisition cap.
-
-Write
-
-```math
-F_q(N,B)=\min\!\left\{N,\max\!\left\{N^{1-1/q},(N/B)^{q-1}\right\}\right\}.
-```
-
-| Receiver and support guarantee | Optimal hard copy order |
-| --- | --- |
-| Collective suffix processing, uniform balanced $`S`$, $`m\ge2`$ | $`\Theta_q(F_q(N,B))`$ |
-| Collective suffix processing, every balanced $`S`$, $`0\le m\le n`$ | $`\Theta_q(\max\{F_q(N,B),N/2^m\})`$ |
-| Each suffix measured on arrival, uniform balanced $`S`$, $`q=2`$ and $`m=2`$, one sufficiently long sign block | $`\Theta(\sqrt{N\log N})`$ |
-
-The upper bounds hold uniformly over permitted phase tables. In the third row, one sufficiently long block means one that accommodates the deterministic cap of the receiver below. The first row specializes to $`\Theta(\sqrt N)`$ in that regime. The third-row receiver may keep arbitrary classical records, including previous prefix outcomes and measurement outcomes. It carries no quantum state between arrivals.
-
-## 1. Exact extraction from measured prefixes
-
-The [inherited finite-batch extractor](coherent-recovery.md#the-finite-batch-instrument) acts on the normalized symmetric occupations of $`b`$ copies from one phase block. Write $`\mathbf n`$ for an occupation and $`\alpha_x`$ for the supplied amplitude. Its input coefficient is
-
-```math
-A_{\mathbf n}=\sqrt{\frac{b!}{\prod_x n_x!}}\prod_x\alpha_x^{n_x}.
-```
-
-One coordinate $`x`$ must occur between $`q`$ and $`2q-1`$ times, with every other multiplicity below $`q`$. A successful Kraus operator with residual $`\mathbf v`$ maps $`\mathbf n=\mathbf v+q e_x`$ to $`|x\rangle`$ with coefficient
-
-```math
-c_{\mathbf v,x}=\sqrt{\frac{(v_x+q)!}{v_x!\, C_q}},
-\qquad C_q=\frac{(2q-1)!}{(q-1)!}.
-```
-
-Let $`\tau`$ be the actual ordered prefix transcript, with counts $`r_z`$. The accessible normalized occupation basis in this branch is the tensor product of the symmetric suffix-occupation bases of the slots in each prefix. It is indexed by full occupations with these counts. The unnormalized coefficient of compatible $`\mathbf n`$ is $`c_{\mathbf r} A_{\mathbf n}`$, where
-
-```math
-c_{\mathbf r}=\sqrt{\frac{\prod_z r_z!}{b!}}.
-```
-
-Indeed, $`b!/\prod_x n_x!`$ words belong to the full occupation and $`\prod_z r_z!/\prod_x n_x!`$ of those words have transcript $`\tau`$. The factor is common to every compatible occupation.
-
-In branch $`\tau`$, label the successful operations by $`(\mathbf v,u)`$, where $`u`$ is the prefix of the distinguished address. Map each compatible accessible basis state $`\mathbf v+q e_x`$ with prefix $`u`$ to the suffix of $`x`$, using the same coefficient $`c_{\mathbf v,x}`$. Each input occupation has at most one accepted distinguished coordinate and residual. Different occupied columns of a single operation have orthogonal output suffixes, and each coefficient has magnitude at most one. The successful effects therefore sum to at most the identity. Complete them with a failure outcome.
-
-For fixed $`(\mathbf v,u)`$, the prefix counts are the prefix counts of $`\mathbf v`$ plus $`q`$ occurrences of $`u`$. Every compatible transcript gives the same suffix density contribution in this branch, scaled by $`c_{\mathbf r}^2`$. There are $`1/c_{\mathbf r}^2`$ compatible transcripts. Summing over them gives exactly the successful output of the unrestricted instrument followed by measuring its output prefix. Its success probability remains the [original exact value](coherent-recovery.md#exact-success-probability) $`p_b`$. That value is independent of $`S`$ and of the phase table. The factor $`\alpha_x^q`$ cancels the root phases, so after success the classical prefix has distribution $`|S_z|/M`$ and the suffix is the normalized positive superposition on $`S_z`$. Reintroducing prefix bits as computational-basis registers and directly applying the unrestricted symmetric projection would introduce the extra transcript factor.
-
-To implement the measured-prefix instrument, group the stored suffix slots by their classical prefixes. Encode the local symmetric occupations reversibly, check global eligibility across the groups, and perform the inherited multiplicity-dependent rotation in the distinguished group. Record the output prefix and remove the distinguished suffix's $`q`$ occurrences coherently. Uncompute any extra record that would disclose the distinguished suffix beyond the intended output and residual. The group encoding and cleanup require coherent workspace in addition to the $`mb`$ live input-suffix qubits. See the [occupation implementation](implementation.md#the-coherent-circuit-for-one-batch) for the underlying operations and precision accounting.
-
-Use the [same hard schedule](coherent-recovery.md#a-hard-schedule-with-exact-refresh-boundaries) and count each attempt and discarded tail. To acquire a fixed number of repaired specimens, divide one scheduled list of attempts into that many predetermined groups. Keep the first success within each group. The probability of a group failure can be made any fixed small constant by increasing its deterministic attempt count. Conditional on $`S`$ and any phase tables, the repaired candidates have independent prefix laws in the successful groups. All attempts use fresh calls and every group has a support-independent success probability. The cap uses $`O_q(F_q(N,B))`$ calls when the coherent schedule is selected. If the coherent route costs at least order $`N`$, use the ordinary-label fallback instead.
-
-For a schedule that holds at most $`K`$ input suffix registers in each recovery batch, one may substitute $`\min\{B,K\}`$ for $`B`$ in the batch-size choice while still observing the actual source boundaries. If $`\min\{B,K\}\lt q`$, ordinary sampling gives the order-$`N`$ upper bound. Guards, occupation workspace and any retained repaired outputs are additional resources. F_q`$. The schedule is an achievable batch-width tradeoff. An optimal law for general intermediate live quantum memory is open.
+For a schedule that holds at most $`K`$ input suffix registers in each recovery batch, one may substitute $`\min\{B,K\}`$ for $`B`$ in the batch-size choice while still observing the actual source boundaries. If $`\min\{B,K\}\lt q`$, ordinary sampling gives the order-$`N`$ upper bound. Guards, occupation workspace and any retained repaired outputs are additional resources. In the collective upper bounds, this gives the same substitution in $`F_q`$. The schedule is an achievable batch-width tradeoff. An optimal law for general intermediate live quantum memory is open.
 
 ## 2. Collective suffix processing
 
