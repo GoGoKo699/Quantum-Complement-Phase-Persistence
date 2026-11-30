@@ -43,6 +43,12 @@ Conversely, below the relevant $`q`$-fold repetition scale, the finite-phase ens
 
 The complement task and positive-state swapper are due to Benedetti, Buhrman and Weggemans. The power extractor and its occupation compiler are inherited from [Quantum Coherent Collisions](https://github.com/GoGoKo699/Quantum-Coherent-Collisions/tree/219f590010247124f48feffaf244a60f306335f4). Random-phase coupon simulation and phase-moment methods also have prior sources. [Related work](references/related-work.md) separates those ingredients from the output-specific persistence law.
 
+## Fixed prefix measurement and quantum memory
+
+The sister project [Local-Quantum-Complement-Sampling](https://github.com/GoGoKo699/Local-Quantum-Complement-Sampling) gives the exact positive-input decoding frontier when part of each specimen is measured first. The [joint extension](science/prefix-measurement.md) adapts phase recovery to that interface. Write $`F_q(N,B)`$ for the unrestricted copy order above and $`m`$ for the retained suffix qubits per copy. Collective suffix processing has order $`F_q(N,B)`$ for uniform balanced supports and $`m\ge2`$. A guarantee for every balanced support costs order $`\max\{F_q(N,B),N/2^m\}`$.
+
+For frozen unknown signs, two retained suffix qubits per copy and a uniformly random balanced support, storing and jointly measuring batches costs $`\Theta(\sqrt N)`$ copies. Measuring every suffix on arrival costs $`\Theta(\sqrt{N\log N})`$ at the same $`2/3`$ target, even with arbitrary classical memory. These are established endpoints of the storage comparison.
+
 ## Read the science
 
 Start with the [connected scientific route](science/README.md), or go directly to a question:
@@ -53,6 +59,7 @@ Start with the [connected scientific route](science/README.md), or go directly t
 | What is the exact theorem and its regime map? | [Persistence frontier](science/persistence-frontier.md) |
 | Why can no collective receiver beat the copy order? | [Phase-twirl converse](science/phase-twirl-converse.md) |
 | How does recovery work within a refresh block? | [Coherent recovery](science/coherent-recovery.md) |
+| How does fixed prefix measurement change copy cost and the role of quantum memory? | [Prefix measurement](science/prefix-measurement.md) |
 | How are gates, workspace and rare-success precision charged? | [Implementation](science/implementation.md) |
 | What does equality of one-copy states leave undetermined? | [Interpretation](science/interpretation.md) |
 | Which conclusions and tools are inherited? | [Attribution](references/related-work.md) and [bibliography](references/references.bib) |
@@ -69,10 +76,11 @@ With Python 3.10 or later, no additional packages are needed:
 
 ~~~bash
 python3 verification/check_science.py
+python3 verification/check_prefix_complement.py
 python3 verification/check_learning.py
 ~~~
 
-The science suite independently checks phase ensembles, occupation blocks, Kraus admissibility and factorization, exact batch probabilities, classical posteriors, charged source-clock schedules and phase-cell diffusion. The learning checker checks the map's structure and navigation. The [verification guide](verification/README.md) gives their finite scope. These checks support the derivations; they are not an asymptotic proof, hardware experiment or priority certificate.
+The science suite independently checks phase ensembles, occupation blocks, Kraus admissibility and factorization, exact batch probabilities, classical posteriors, charged source-clock schedules and phase-cell diffusion. The prefix checker compares the transcript-wise occupation extraction with its unrestricted output and checks finite cases of the on-arrival analysis. The learning checker checks the map's structure and navigation. The [verification guide](verification/README.md) gives their finite scope. These checks support the derivations; they are not an asymptotic proof, hardware experiment or priority certificate.
 
 ## Scope and costs
 

@@ -4,6 +4,8 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information* (2
 
 Start with the [Watrous bridge](WATROUS_BRIDGE.md), which translates the selected textbook sections into the source model and supplies the extra occupation and phase calculations. Then follow the [30 milestones](MILESTONES.md) in order. The [four-label worked example](WORKED_EXAMPLE.md) makes the distinction between a one-copy average and repeated-source correlations explicit before returning to the asymptotic theorem.
 
+Once you reach M26, [the fixed-prefix route](WATROUS_BRIDGE.md#when-the-prefix-is-measured-first) applies the same textbook tools to a source that retains only suffix qubits. It leads from the exact recovery instrument to the worst-case copy term and the on-arrival measurement result.
+
 ## Why 12 background milestones and 18 narrative milestones?
 
 M01–M12 build the complete language needed to ask the question: the support task, quantum versus classical data, correlated ensembles, instruments, unconditional success, trace-distance bounds, occupations, phase characters, posterior sampling and the source clock. M13–M30 then follow the actual argument from its simple endpoints through the unrestricted converse, the attaining instrument and schedule, and the implementation and interpretation limits. The longer second phase reflects the two matching proofs and their resource accounting.

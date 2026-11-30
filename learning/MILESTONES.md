@@ -214,7 +214,7 @@ The chapter files are [Chapter 2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf
 - **Understanding target:** Sum the residual multinomial weights to obtain the falling-factorial success formula times a no-$`q`$-collision occupancy probability. Check that the answer is independent of the hidden phases and support labels.
 - **Dependencies and story role:** Uses M09 and M21. It supplies the finite probability required to choose a charged schedule.
 - **Conceptual connection:** The same ordinary occupancy law quantifies a useful coherent subspace in the upper bound and an inaccessible one in the converse.
-- **Source pointers:** W7-symmetry, section 7.1.1, for normalized occupations; W2-readout, section 2.3.2, for successful trace; [coherent recovery: exact success probability](../science/coherent-recovery.md).
+- **Source pointers:** W7-symmetry, section 7.1.1, for normalized occupations; W2-readout, section 2.3.2, for successful trace; [coherent recovery: exact success probability](../science/coherent-recovery.md); [fixed-prefix extraction](../science/prefix-measurement.md#1-exact-extraction-from-measured-prefixes).
 
 ### M23 — Choose a batch before it becomes too large
 
@@ -250,7 +250,7 @@ The chapter files are [Chapter 2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf
 - **Understanding target:** Combine the lower and upper bounds and locate the ordinary, refresh-limited and frozen regimes. Derive the sign and three-phase examples while keeping phase order fixed.
 - **Dependencies and story role:** Uses M19, M24 and M25. It assembles the central result from its independently justified halves.
 - **Conceptual connection:** Identical one-copy averaged density operators can support distinct optimal multicopy capabilities because their hidden-source correlations differ.
-- **Source pointers:** W2-states, section 2.1.2, for the marginal/joint distinction; [persistence frontier sections 1, 5 and 6](../science/persistence-frontier.md); [interpretation](../science/interpretation.md).
+- **Source pointers:** W2-states, section 2.1.2, for the marginal/joint distinction; [persistence frontier sections 1, 5 and 6](../science/persistence-frontier.md); [interpretation](../science/interpretation.md); [copy frontiers with measured prefixes](../science/prefix-measurement.md#the-model-and-copy-frontiers).
 
 ### M27 — Phase cells and an explicit success margin
 
@@ -277,7 +277,7 @@ The chapter files are [Chapter 2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf
 - **Understanding target:** Account for acquisition, batch width, known gates, classical schedules and source preparation. Explain the stated near-linear processing overhead and why it does not supply a free preparation circuit or a hardware crossover.
 - **Dependencies and story role:** Uses M12, M24, M25 and M28. It fixes the implementation scope of the algorithmic conclusion.
 - **Conceptual connection:** Supplied-copy complexity, coherent width, gate count and the cost of creating each specimen are distinct quantities.
-- **Source pointers:** W2-channels, section 2.2.1, for the declared input/output interface; [implementation](../science/implementation.md); [model section 8](../science/model.md); [interpretation](../science/interpretation.md).
+- **Source pointers:** W2-channels, section 2.2.1, for the declared input/output interface; [implementation](../science/implementation.md); [model section 8](../science/model.md); [interpretation](../science/interpretation.md); [measurement on arrival](../science/prefix-measurement.md#3-measuring-each-two-qubit-suffix-on-arrival).
 
 ### M30 — One connected scientific account
 
@@ -290,4 +290,4 @@ The chapter files are [Chapter 2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf
 
 ## Where to return for a specific gap
 
-Use the central question of a milestone to locate the missing part of the argument. M01–M12 resolve the experiment and language; M13–M19 reconstruct the converse; M20–M25 reconstruct the attaining algorithm; M26–M30 reconcile the frontier, robustness, implementation and attribution. The [worked example](WORKED_EXAMPLE.md) provides finite instances, and the [verification guide](../verification/README.md) identifies the actual checks and their limits.
+Use the central question of a milestone to locate the missing part of the argument. M01–M12 resolve the experiment and language; M13–M19 reconstruct the converse; M20–M25 reconstruct the attaining algorithm; M26–M30 reconcile the frontier, robustness, implementation and attribution. The [fixed-prefix bridge](WATROUS_BRIDGE.md#when-the-prefix-is-measured-first) extends the M20–M29 argument to the suffix interface. The [worked example](WORKED_EXAMPLE.md) provides finite instances, and the [verification guide](../verification/README.md) identifies the actual checks and their limits.

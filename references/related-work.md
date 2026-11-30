@@ -33,9 +33,15 @@ The earlier converse has a different output contract: a coherent powered state f
 | Account | Actual source and task | Shared ingredient and distinct conclusion |
 | --- | --- | --- |
 | [Quantum Example Entropy](https://github.com/GoGoKo699/Quantum-Example-Entropy/tree/d1077fac179d33972a63f57d60d54b822721b328) [QEE26] | A pure graph example includes an address and a hidden random label register. The same label table may be frozen across copies. A quantum simulator receives ordinary classical examples. | Its common positive component and coherent permutation simulator preserve the underlying classical signal under a conditional-label collision criterion. It does not state a phase-only complement-sampling frontier. |
-| [Local Quantum Complement Sampling](https://github.com/GoGoKo699/Local-Quantum-Complement-Sampling/tree/1d5f10d2ee166ce02dea3bfcdd21bf9f26959d39) [LQCS26] | One positive-amplitude balanced-subset sample has specified input qubits measured computationally before decoding. It gives an exact average success frontier and one-copy residual-dephasing analysis. | It quantifies access within one specimen. The present source has unrestricted collective access to many specimens and varies the persistence of hidden phases between specimens. |
+| [Local-Quantum-Complement-Sampling](https://github.com/GoGoKo699/Local-Quantum-Complement-Sampling/tree/1d5f10d2ee166ce02dea3bfcdd21bf9f26959d39) [LQCS26] | One positive-amplitude balanced-subset sample has specified input qubits measured computationally before decoding. It gives an exact average success frontier and one-copy residual-dephasing analysis. | It quantifies access within one specimen. The present source has unrestricted collective access to many specimens and varies the persistence of hidden phases between specimens. |
 
 These comparisons concern scientific statements at the linked revisions. Shared techniques are credited once; changing the output task or source correlation does not automatically imply a new theorem or transfer an existing converse.
+
+## Fixed prefix measurement and on-arrival readout
+
+[LQCS26] solves positive-amplitude one-copy decoding under a fixed computational prefix measurement. [QCC26] supplies the exact coherent occupation extractor. The [joint extension](../science/prefix-measurement.md) shows how to realize its classical-prefix and quantum-suffix output with the prefix measured at acquisition. It reuses the unrestricted phase-persistence lower bound, proves the extra worst-case prefix-count cost, and gives matching copy bounds for on-arrival measurement of two-qubit suffixes under frozen signs.
+
+Chen, Cotler, Huang and Li [CCHL21] define adaptive single-specimen receivers and distinguish classical storage from retained quantum memory for tasks including shadow tomography and purity testing. The on-arrival receiver here uses that type of adaptive measurement model. The task-specific proof uses support posteriors for a missing label at the exact $`2/3`$ threshold, with a forced prefix measurement and shared signs.
 
 ## What this account adds
 
@@ -52,4 +58,5 @@ The comparisons above cover the stated primary sources and the linked public acc
 - **[GMR25]** Vipul Goyal, Giulio Malavolta and Bhaskar Roberts, [*Unconditional Quantum Cryptography with a Bounded Number of Keys*](https://doi.org/10.62056/ayzoxrxqi), *IACR Communications in Cryptology* **2**(1) (2025), Theorems 3–4 and Section 3.1.
 - **[ABFGVZZ24]** Scott Aaronson, Adam Bouland, Bill Fefferman, Soumik Ghosh, Umesh Vazirani, Chenyi Zhang and Zixin Zhou, [*Quantum Pseudoentanglement*](https://doi.org/10.4230/LIPIcs.ITCS.2024.2), ITCS 2024, pp. 2:1–2:21. The fixed-support comparison used here is [arXiv:2211.00747v2, Lemma 2.4](https://arxiv.org/html/2211.00747v2).
 - **[AAGW26]** Omar Alrabiah, Srinivasan Arunachalam, Sabee Grewal and John Wright, [*No low-degree tests for quantum states*](https://arxiv.org/html/2608.00265v1), arXiv:2608.00265v1 (2026), Appendix B.
+- **[CCHL21]** Sitan Chen, Jordan Cotler, Hsin-Yuan Huang and Jerry Li, [*Exponential separations between learning with and without quantum memory*](https://arxiv.org/abs/2111.05881), FOCS 2021. Sections 5–6 give the measurement models.
 - **[QCC26]**, **[QEE26]**, **[LQCS26]** The three public scientific accounts linked above, at their stated revisions.

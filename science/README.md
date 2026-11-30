@@ -9,6 +9,8 @@ The operational question is whether hidden phases that persist across emissions 
 5. [Implementation](implementation.md) accounts for occupation processing, protected workspace, rare-batch synthesis, source descriptions and preparation costs.
 6. [Interpretation](interpretation.md) explains the temporal resource distinction and the limits of the sampling advantage.
 
+The [fixed-prefix extension](prefix-measurement.md) changes the receiver interface and uses the local decoder from [Local-Quantum-Complement-Sampling](https://github.com/GoGoKo699/Local-Quantum-Complement-Sampling). It derives the average and worst-case collective copy orders and the sign-source endpoint with per-arrival measurement.
+
 The [related-work account](../references/related-work.md) identifies the original complement sampler, the inherited coupon-state simulator, phase-moment methods and the power extractor. Each proof page names its dependencies. The [finite verification](../verification/README.md) checks consequential identities by independent enumeration and small-state constructions, while the analytical proofs establish the asymptotic laws.
 
 The symbol $`N`$ denotes the universe size, $`M=N/2`$ the support size, $`q`$ a fixed cyclic phase order, $`B`$ the known number of consecutive copies sharing one phase table, and $`T`$ a hard total copy budget. The parameter $`B`$ restricts the source, not receiver memory.
